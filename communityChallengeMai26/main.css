@@ -1,0 +1,168 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
+
+body {
+    background-color: #151616;
+    font-family: "JetBrains Mono";
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #569CD6;
+}
+
+p {
+    margin-bottom: 5px;
+}
+
+.game-card {
+    background-color: #1F1F1F;
+    border: 1px solid #7C7F7D;
+    width: 700px;
+    padding: 40px 50px 30px;
+    position: relative;
+}
+
+h1 {
+    text-align: center;
+    font-size: 2em;
+    margin-bottom: 30px;
+}
+
+.difficulty {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 80px;
+}
+
+.btn-diff {
+    width: 150px;
+    padding: 4px 2px;
+    font-size: .8em;
+    cursor: pointer;
+    border-radius: 4px;
+    text-align: center;
+    margin-right: 40px;
+    user-select: none;
+}
+
+.btn-diff input {
+    display: none;
+}
+
+.btn-diff:hover {
+    background-color: #569CD6;
+    border: 2px solid #316A9A;
+}
+
+.btn-easy {
+    font-family: "JetBrains Mono";
+    border: 2px solid #6B955B;
+    background-color: transparent;
+    color: #fff;
+}
+
+label.btn-easy:has(input:checked) {
+    font-family: "JetBrains Mono";
+    background-color: #6B955B;
+    border: 2px solid #6B955B;
+    color: #fff;
+}
+
+.btn-medium{
+    font-family: "JetBrains Mono";
+    background-color: transparent;
+    border: 2px solid #D3C787;
+    color: #fff;
+}
+
+label.btn-medium:has(input:checked) {
+    font-family: "JetBrains Mono";
+    background-color: #D3C787;
+    border: 2px solid #D3C787;
+    color: #fff;
+}
+
+.btn-hard {
+    font-family: "JetBrains Mono";
+    border: 2px solid #F48024;
+    background-color: transparent;
+    color: #fff;
+}
+
+label.btn-hard:has(input:checked) {
+    font-family: "JetBrains Mono";
+    background-color: #F48024;
+    border: 2px solid #F48024;
+    color: #fff;
+}
+
+.game-area {
+    text-align: center;
+}
+
+.game-area_text {
+    padding-bottom: 5px;
+    margin-bottom: 5px;
+}
+
+.restart {
+    text-align: right;
+}
+
+.btn-restart {
+    background: none;
+    border: none;
+    font-family: "JetBrains Mono";
+    color: #569CD6;
+    cursor: pointer;
+}
+
+.icon-restart {
+    font-size: 1rem;
+}
+
+.input-row {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+.input-number {
+    text-align: center;
+    font-family: "JetBrains Mono";
+    margin-right: 2px;
+    font-weight: bold;
+    border-radius: 4px;
+    border: none;
+}
+
+.input-number:focus {
+    outline: none;
+}
+
+.input-hint {
+    display: flex;
+    justify-content: center;
+    color: #DA70D6;
+    font-size: 12px;
+
+}
+
+.btn-check-number {
+    background-color: #569CD6;
+    color: #fff;
+    font-family: "JetBrains Mono";
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 5px 10px;
+}
+
+.btn-check-number:hover {
+    background-color: #316A9A;
+}
+
+.attempts {
+    margin-top: 10px;
+    margin-bottom: 30px;
+}
