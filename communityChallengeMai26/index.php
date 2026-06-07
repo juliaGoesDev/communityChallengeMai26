@@ -1,9 +1,11 @@
 <?php
 session_start();
+require("constants.php");
 require("functions.php");
 
 if (!isset($_SESSION["randomNumber"])) {
-    $_SESSION["randomNumber"] = rand(1, 30);
+    $_SESSION["randomNumber"] = rand(1, EASY);
+    $_SESSION["difficulty"] = EASY;
 }
 
 $secretNumberBackend = "";
@@ -12,17 +14,17 @@ $secretNumberUser = "";
 $hint = "";
 
 
-
-
-$levelMax = 30;
-$difficulty = $_SESSION["difficulty-radio"];
-
+$levelMax = EASY;
 $errors = [];
 $errors = $_SESSION["errors"] ?? [];
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-    $_SESSION["difficulty"] = $_POST["difficulty-radio"];
+    if (isset($_POST["difficulty-radio"])) {
+        $_SESSION["difficulty"] = (int)$_POST["difficulty-radio"];
+        $_SESSION["randomNumber"] = rand(1, $_SESSION["difficulty"]);
+        $levelMax = $_SESSION["difficulty"];
+    }
 
     if (isset($_POST["userRestart"])) {
         UNSET($_SESSION["randomNumber"]);
@@ -71,25 +73,27 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <form method="post">
         <div class="difficulty">
             <label class="btn-diff btn-easy">
-                <input type="radio" name="difficulty-radio" value="$easy" onchange="this.form.submit()" checked>
+                <input type="radio" name="difficulty-radio" value="30" onchange="this.form.requestSubmit()" <?= $_SESSION["difficulty"] == EASY ? "checked" : "" ?>>
                 easy<br>(1-30)
             </label>
             <label class="btn-diff btn-medium">
-                <input type="radio" name="difficulty-radio" value="$medium" onchange="this.form.submit()">
+                <input type="radio" name="difficulty-radio" value="60" onchange="this.form.requestSubmit()" <?= $_SESSION["difficulty"] == MEDIUM ? "checked" : "" ?>>
                 medium<br>(1-60)
             </label>
             <label class="btn-diff btn-hard">
-                <input type="radio" name="difficulty-radio" value="$hard" onchange="this.form.submit()">
+                <input type="radio" name="difficulty-radio" value="100" onchange="this.form.requestSubmit()" <?= $_SESSION["difficulty"] == HARD ? "checked" : "" ?>>
                 hard<br>(1-100)
             </label>
         </div>
+    </form>
+    <form method="post">
         <div class="game-area">
             <p class="game-area_text">Choose a number between 1 and <?php echo $levelMax; ?>:</p>
             <div class="input-hint">
                 <p><?php echo $hint; ?></p>
             </div>
             <div class="input-row">
-                    <input class="input-number" name="userNumber" type="number" min="1" max="30" placeholder="" value="<?= $secretNumberUser ?>"/>
+                    <input class="input-number" name="userNumber" type="number" min="1" max="<?= $_SESSION["difficulty"] ?>" placeholder="" value="<?= $secretNumberUser ?>"/>
                     <button class="btn-check-number" type="submit" value="submit">check</button>
             </div>
             <p class="attempts">Attempts: <?php echo $attempts; ?></p>
